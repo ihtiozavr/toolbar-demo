@@ -2081,9 +2081,9 @@ html&gt;body{padding:0}&lt;/style&gt;
   .ib:not(.it):hover{background:var(--background-contrast-pale_color)}
   .ib:active{background:var(--background-contrast-pale_hover_color)}
   .mode-current .ftb .ib{border-radius:4px}
-  .ib.on,
-  :where(.win:is(.mode-grey,.mode-header) :is(.ftb,.htb:not([data-current]))) .ib.on:hover:not(:active){background:rgba(123,98,248,.16);color:#5A49AB}
-  .win:is(.mode-grey,.mode-header:not(.tbc-violet)) .ftb .ib.on[data-tip=&quot;Жирный&quot;]{background-color:rgba(51,51,51,.10);color:var(--ico)}
+  .ib.on:where(:not([data-heading-selected=&quot;false&quot;] .ftb [data-tip=&quot;Жирный&quot;])),
+  :where(.win:is(.mode-grey,.mode-header) :is(.ftb,.htb:not([data-current]))) .ib.on:hover:not(:active):where(:not([data-heading-selected=&quot;false&quot;] .ftb [data-tip=&quot;Жирный&quot;])){background:rgba(123,98,248,.16);color:#5A49AB}
+  .win:is(.mode-grey,.mode-header:not(.tbc-violet)):where(:not([data-heading-selected=&quot;false&quot;])) .ftb .ib.on[data-tip=&quot;Жирный&quot;]{background-color:rgba(51,51,51,.10);color:var(--ico)}
   .win.mode-header.tbc-violet :is(.ftb,.htb) .ib:is(:hover,:active){
     background-color:var(--background-info_hover_background-color);
   }
@@ -2091,11 +2091,11 @@ html&gt;body{padding:0}&lt;/style&gt;
     background-color:transparent;
     color:var(--icon-secondary_hover_icon-color);
   }
-  .win.mode-header.tbc-violet :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]){
+  .win.mode-header.tbc-violet :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]):where(:not([data-heading-selected=&quot;false&quot;] .ftb [data-tip=&quot;Жирный&quot;])){
     background-color:var(--background-info_active_background-color);
     color:var(--icon-info_icon-color);
   }
-  .win.mode-header.tbc-violet :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]):hover:active{
+  .win.mode-header.tbc-violet :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]):hover:active:where(:not([data-heading-selected=&quot;false&quot;] .ftb [data-tip=&quot;Жирный&quot;])){
     background-color:var(--background-same-info_active_same_background-color);
   }
   .current-tools{
@@ -3042,6 +3042,11 @@ function updateCurrentHeadingStyle(style) {
   heading.classList.toggle(&#x27;no-heading-rule&#x27;, style !== 0);
 }
 
+function syncCurrentTopBold() {
+  const bold = $(&#x27;sheetTb&#x27;).querySelector(&#x27;.current-top [data-tip=&quot;Жирный&quot;]&#x27;);
+  bold?.setAttribute(&#x27;aria-pressed&#x27;, $(&#x27;win&#x27;).dataset.headingSelected !== &#x27;false&#x27;);
+}
+
 function render(){
   const win=$(&#x27;win&#x27;), strip=$(&#x27;strip&#x27;), sheetTb=$(&#x27;sheetTb&#x27;), scroll=$(&#x27;scroll&#x27;);
   const scrollTop=scroll.scrollTop;
@@ -3107,6 +3112,7 @@ function render(){
   const previewSelection = showPreviewSelection();
   win.classList.toggle(&#x27;preview-selection&#x27;, previewSelection);
   updateCurrentHeadingStyle(st[activeTextStyle()]);
+  syncCurrentTopBold();
   const showFloating = !reader &amp;&amp; st.layout === &#x27;current&#x27; &amp;&amp; !st.previewLayout;
   floating.classList.toggle(&#x27;hidden&#x27;, !showFloating);
   floating.innerHTML = showFloating ? currentFloatingToolbar() : &#x27;&#x27;;
@@ -3292,6 +3298,7 @@ $(&#x27;scroll&#x27;).addEventListener(&#x27;click&#x27;, event =&gt; {
   if (st.reading || event.target.closest(&#x27;#currentFloating&#x27;)) return;
   const headingSelected = Boolean(event.target.closest(&#x27;#currentHeading&#x27;));
   $(&#x27;win&#x27;).dataset.headingSelected = String(headingSelected);
+  syncCurrentTopBold();
   if (headingSelected) positionCurrentFloatingToolbar();
 });
 $(&#x27;scroll&#x27;).addEventListener(&#x27;scroll&#x27;, e =&gt; { const on=e.target.scrollTop&gt;4; $(&#x27;sheetTb&#x27;).classList.toggle(&#x27;scrolled&#x27;, on); $(&#x27;strip&#x27;).classList.toggle(&#x27;scrolled&#x27;, on); $(&#x27;win&#x27;).classList.toggle(&#x27;is-scrolled&#x27;, on); });
