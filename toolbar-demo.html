@@ -2134,20 +2134,22 @@ html&gt;body{padding:0}&lt;/style&gt;
     --tool-hover:var(--background-info_hover_background-color);
     --tool-selected:var(--background-info_active_background-color);
     --tool-selected-hover:var(--background-same-info_active_same_background-color);
-    position:absolute;z-index:1;display:flex;align-items:center;height:34px;
+    position:absolute;z-index:1;display:flex;align-items:center;
     background:var(--background-info_background-color);
-    border:1px solid color-mix(in srgb,var(--border-info_border-color) 25%,transparent);
-    border-radius:var(--border-radius-border-radius_s);
-    box-shadow:0 0 var(--blur-shadow-blur_d) var(--color-shadow-color_d);
+    border:1px solid color-mix(in srgb,var(--border-info_border-color) 20%,transparent);
+    padding:var(--toolbar-cloud-inset);gap:var(--toolbar-cloud-inset);
+    border-radius:14px;
+    box-shadow:0 0 var(--blur-shadow-blur_c,8px) var(--color-shadow-color_c,#0000000f);
   }
-  .current-floating .current-style{height:32px;padding:0 7px;border-radius:var(--border-radius-border-radius_s) 0 0 var(--border-radius-border-radius_s)}
+  .current-floating :is(.ib,.current-style){
+    padding:var(--command-gap,var(--offset-offset_2xs,4px));border-radius:var(--border-radius-border-radius_m,12px);
+  }
+  .current-floating .current-style{height:32px}
   .current-floating .current-style:is(:hover,[aria-expanded=&quot;true&quot;]){background:var(--tool-hover)}
-  .current-floating .ib{width:36px;border-radius:0;color:var(--icon-icon-color)}
-  .current-floating .ib:last-child{border-radius:0 var(--border-radius-border-radius_s) var(--border-radius-border-radius_s) 0}
+  .current-floating .ib{color:var(--ico)}
   .current-floating .ib[aria-pressed=&quot;true&quot;]{color:var(--icon-info_icon-color)}
-  .win:is(.mode-grey,.mode-header:not(:has(.htb[data-current]))) .current-floating .ib[aria-pressed=&quot;true&quot;]:hover:not(:active){background:var(--tool-selected)}
-  .current-floating .sep{width:5px;height:20px;display:grid;place-items:center;flex:none}
-  .current-floating .sep i{width:1px;height:100%;background:var(--extra-separator_color)}
+  .current-floating .ib[aria-pressed=&quot;true&quot;]:hover:not(:active){background:var(--tool-selected)}
+  .current-floating .sep{display:none}
   .style-control{position:relative;flex:none}
   .current-style-menu{
     position:absolute;z-index:3;top:100%;left:-16px;display:grid;
@@ -2199,18 +2201,6 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   .mode-header .sheet-tb:has(&gt; .ftb){padding-left:var(--offset-offset_m,12px)}
   .win:not(.mode-current) .ftb:not(.with-backing),.win:not(.mode-current) .ftb .grp:not(.toolbar-cloud),.win:not(.mode-current) .htb.round .part{gap:var(--command-gap)}
-  .win:not(.mode-current) .current-floating .sep{display:none}
-  .win:not(.mode-current) .current-floating{
-    height:auto;padding:var(--toolbar-cloud-inset);gap:var(--toolbar-cloud-inset);
-    border-color:color-mix(in srgb,var(--border-info_border-color) 20%,transparent);
-    border-radius:14px;
-    box-shadow:0 0 var(--blur-shadow-blur_c,8px) var(--color-shadow-color_c,#0000000f);
-  }
-  .win:not(.mode-current) .current-floating :is(.ib,.current-style){
-    padding:var(--command-gap);border-radius:var(--border-radius-border-radius_m,12px);
-  }
-  .win:not(.mode-current) .current-floating .ib{width:32px;color:var(--ico)}
-  .win:not(.mode-current) .current-floating .ib[aria-pressed=&quot;true&quot;]{color:var(--icon-info_icon-color)}
   .icon-style-control .preview-style-menu{left:0}
   .preview-selection .ib.current-style svg{color:inherit;transform:none}
   .ib.round{border-radius:100px}
@@ -2953,8 +2943,7 @@ function currentToolbar() {
 
 function currentFloatingToolbar() {
   // В SVG 32×32 контуры из макета 24×24 сдвинуты на 4 px по каждой оси.
-  const colors = st.mode === &#x27;current&#x27; ? currentColors
-    : currentColors.map(([icon, label]) =&gt; [icon, label, 24, &#x27;4 4 24 24&#x27;]);
+  const colors = currentColors.map(([icon, label]) =&gt; [icon, label, 24, &#x27;4 4 24 24&#x27;]);
   return [
     currentStyleControl(true),
     currentFormats.map(tool =&gt; currentTool(tool)).join(&#x27;&#x27;),
