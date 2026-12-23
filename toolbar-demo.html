@@ -2788,6 +2788,14 @@ const DemoFrame = (function () {
   const scope = toolbar.attachShadow({ mode: &#x27;open&#x27; });
   scope.append(template.content);
   template.remove();
+
+  // При браузерном зуме возвращаем внешнюю прокрутку к началу сцены.
+  let pixelRatio = window.devicePixelRatio;
+  window.addEventListener(&#x27;resize&#x27;, () =&gt; {
+    if (window.devicePixelRatio === pixelRatio) return;
+    pixelRatio = window.devicePixelRatio;
+    toolbar.scrollTo(0, 0);
+  });
 /* Иконки выгружены из Figma (шрифт cbuc-icons24 → SVG-контуры), цвет через currentColor */
 const ICONS = {
   /* форматирование */
