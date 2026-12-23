@@ -2345,6 +2345,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   .win:not(.mode-current) .style-dd{min-width:150px;max-width:150px}
   .win:not(.mode-current) .style-dd:hover{border-bottom-color:var(--icon-label_icon-color)}
   .win:not(.mode-current) .style-dd span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ico)}
+  .win:not(.mode-current)[data-style-field-color=&quot;black&quot;] :is(#strip,#sheetTb) .style-dd &gt; span{color:var(--text-text-color)}
   .win:not(.mode-current) .style-dd svg{flex:none}
   .ftb .spacer{flex:1}
   .win:is(.mode-header,.mode-grey):not(.wid-pinned) .ftb:not(.with-backing) .pin-btn.collapse-b{position:relative;right:6px}
@@ -3152,6 +3153,10 @@ settingsCard.innerHTML = `
       &lt;/div&gt;
       ${toolbarSwitch(&#x27;collapse&#x27;,&#x27;Сворачивание&#x27;)}
       ${toolbarSwitch(&#x27;backing&#x27;,&#x27;Подложка&#x27;)}
+      &lt;div class=&quot;srow swrow&quot; role=&quot;radiogroup&quot; aria-labelledby=&quot;styleFieldColorLabel&quot;&gt;
+        &lt;span class=&quot;sl&quot; id=&quot;styleFieldColorLabel&quot;&gt;Цвет поля стиля&lt;/span&gt;
+        ${[[&#x27;grey&#x27;, &#x27;Серый&#x27;], [&#x27;black&#x27;, &#x27;Чёрный&#x27;]].map(([color, title]) =&gt; `&lt;button class=&quot;df-radio&quot; type=&quot;button&quot; role=&quot;radio&quot; data-style-field-color=&quot;${color}&quot;&gt;&lt;span class=&quot;df-radio__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;df-radio__text&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}
+      &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;`;
 const toolbarOptions = document.createElement(&#x27;div&#x27;);
@@ -3165,10 +3170,16 @@ const backgroundOptions = settingsCard.querySelectorAll(&#x27;.opt[data-backgrou
 const collapseSwitch = settingsCard.querySelector(&#x27;[data-switch=&quot;collapse&quot;]&#x27;);
 const backingSwitch = settingsCard.querySelector(&#x27;[data-switch=&quot;backing&quot;]&#x27;);
 const backingRow = settingsCard.querySelector(&#x27;[data-switch-row=&quot;backing&quot;]&#x27;);
+const styleFieldColorOptions = settingsCard.querySelectorAll(&#x27;[data-style-field-color]&#x27;);
 
 settingsCard.addEventListener(&#x27;click&#x27;, e =&gt; {
   const control = e.target.closest(&#x27;button&#x27;);
   if (st.reading || !control || control.disabled) return;
+  if (control.dataset.styleFieldColor) {
+    $(&#x27;win&#x27;).dataset.styleFieldColor = control.dataset.styleFieldColor;
+    syncPanel();
+    return;
+  }
   st.previewLayout = false;
   const { background, switch: setting } = control.dataset;
   if (background) {
@@ -3195,6 +3206,13 @@ function syncPanel(){
     const selected = option.dataset.background === selectedBackground;
     option.disabled = reading;
     option.classList.toggle(&#x27;on&#x27;, selected);
+    option.setAttribute(&#x27;aria-checked&#x27;, selected);
+  });
+  const styleFieldColor = $(&#x27;win&#x27;).dataset.styleFieldColor || &#x27;grey&#x27;;
+  styleFieldColorOptions.forEach(option =&gt; {
+    const selected = option.dataset.styleFieldColor === styleFieldColor;
+    option.disabled = reading || st.mode === &#x27;current&#x27;;
+    option.classList.toggle(&#x27;is-on&#x27;, selected);
     option.setAttribute(&#x27;aria-checked&#x27;, selected);
   });
   collapseSwitch.disabled = reading || st.mode === &#x27;current&#x27;;
