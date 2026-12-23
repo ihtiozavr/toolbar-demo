@@ -2200,7 +2200,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     padding:var(--toolbar-padding) 0 var(--toolbar-padding) var(--toolbar-padding);
   }
   .mode-header .sheet-tb:has(&gt; .ftb){padding-left:var(--offset-offset_m,12px)}
-  .win:not(.mode-current) .ftb:not(.with-backing),.win:not(.mode-current) .htb.round[data-current] .part{gap:var(--command-gap)}
+  .win:not(.mode-current) .ftb:not(.with-backing),.win:not(.mode-current) .htb.round .part{gap:var(--command-gap)}
   .icon-style-control .preview-style-menu{left:0}
   .preview-selection .ib.current-style svg{color:inherit;transform:none}
   .ib.round{border-radius:100px}
@@ -2354,7 +2354,6 @@ html&gt;body{padding:0}&lt;/style&gt;
   .htb{display:flex;align-items:center}
   .htb.round{gap:4px}
   .htb.round .part{display:flex;align-items:center;gap:var(--toolbar-cloud-inset);padding:var(--toolbar-cloud-inset);background:var(--info-bg);border-radius:28px}
-  .htb.round:not([data-current]) .part{gap:10px}
 
   .htb.round .ib{width:32px;height:32px;border-radius:16px}
   .htb:not([data-current]) .ib.current-style{color:var(--ico)}
