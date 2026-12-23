@@ -2293,9 +2293,10 @@ html&gt;body{padding:0}&lt;/style&gt;
 }
 #settings .toolbar-appearance{display:flex;flex-direction:column;gap:6px}
 #settings .sq{box-shadow:inset 0 0 0 1px rgba(0,0,0,.09)}
-#settings .active-button-colors{flex-direction:column}
-#settings .active-button-colors .sl{flex-basis:auto;padding-top:0}
-#settings .active-button-colors .so{width:100%;justify-content:flex-start;gap:14px}
+#settings .toolbar-appearance .srow .sl{min-width:0}
+#settings .active-button-colors .sl{white-space:normal}
+#settings .srow .so .opt:first-child,#settings .active-button-colors .opt{width:26px}
+#settings .srow .df-radio:first-of-type .df-radio__box{justify-content:flex-start}
 #settings .active-button-colors .sq{
   background:linear-gradient(var(--button-selected),var(--button-selected)),var(--button-sample-background);
 }
@@ -3192,11 +3193,11 @@ settingsCard.innerHTML = `
         &lt;span class=&quot;sl&quot; id=&quot;styleFieldColorLabel&quot;&gt;Цвет поля стиля&lt;/span&gt;
         ${[[&#x27;grey&#x27;, &#x27;Серый&#x27;], [&#x27;black&#x27;, &#x27;Чёрный&#x27;]].map(([color, title]) =&gt; `&lt;button class=&quot;df-radio&quot; type=&quot;button&quot; role=&quot;radio&quot; data-style-field-color=&quot;${color}&quot;&gt;&lt;span class=&quot;df-radio__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;df-radio__text&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}
       &lt;/div&gt;
+      &lt;div class=&quot;srow active-button-colors&quot; role=&quot;group&quot; aria-labelledby=&quot;activeButtonColorLabel&quot;&gt;
+        &lt;span class=&quot;sl&quot; id=&quot;activeButtonColorLabel&quot;&gt;Цвет активной кнопки&lt;/span&gt;
+        &lt;div class=&quot;so&quot;&gt;${[[&#x27;white&#x27;, &#x27;Белый&#x27;], [&#x27;violet&#x27;, &#x27;Фиолетовый&#x27;], [&#x27;grey&#x27;, &#x27;Серый&#x27;]].map(([color, title]) =&gt; `&lt;button class=&quot;opt&quot; type=&quot;button&quot; data-active-button-color=&quot;${color}&quot;&gt;&lt;span class=&quot;sq&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;oc&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;srow active-button-colors&quot; role=&quot;group&quot; aria-labelledby=&quot;activeButtonColorLabel&quot;&gt;
-    &lt;span class=&quot;sl&quot; id=&quot;activeButtonColorLabel&quot;&gt;Цвет активной кнопки&lt;/span&gt;
-    &lt;div class=&quot;so&quot;&gt;${[[&#x27;white&#x27;, &#x27;Белый&#x27;], [&#x27;violet&#x27;, &#x27;Светло-фиолетовый&#x27;], [&#x27;grey&#x27;, &#x27;Светло-серый&#x27;]].map(([color, title]) =&gt; `&lt;button class=&quot;opt&quot; type=&quot;button&quot; data-active-button-color=&quot;${color}&quot;&gt;&lt;span class=&quot;sq&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;oc&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
   &lt;/div&gt;`;
 const toolbarOptions = document.createElement(&#x27;div&#x27;);
 toolbarOptions.id = &#x27;toolbar-options&#x27;;
