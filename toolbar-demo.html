@@ -2185,7 +2185,8 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   .win:is(.mode-current,.preview-selection) #currentHeading{font:var(--current-heading-font,var(--document-heading-1-font))}
   #currentHeading.no-heading-rule{box-shadow:none}
-  .win:is(.mode-current,.preview-selection) #currentSelection{background:var(--background-info_active_background-color)}
+  .win:is(.mode-current,.preview-selection,[data-heading-selected=&quot;true&quot;]:not([data-read])):not([data-heading-selected=&quot;false&quot;]) #currentSelection{background:var(--background-info_active_background-color)}
+  [data-heading-selected=&quot;false&quot;] #currentFloating{display:none}
   .preview-selection .tb-strip:has(.current-style[aria-expanded=&quot;true&quot;]){position:relative;z-index:2;overflow:visible}
   .preview-selection .style-dd{background:transparent;font-family:inherit}
   .win:is(.mode-grey,.mode-header){
@@ -2964,7 +2965,7 @@ function currentFloatingToolbar() {
 
 function positionCurrentFloatingToolbar() {
   const toolbar = $(&#x27;currentFloating&#x27;);
-  if (toolbar.classList.contains(&#x27;hidden&#x27;)) return;
+  if (toolbar.classList.contains(&#x27;hidden&#x27;) || $(&#x27;win&#x27;).dataset.headingSelected === &#x27;false&#x27;) return;
   const scroll = $(&#x27;scroll&#x27;);
   const viewport = scroll.getBoundingClientRect();
   const scale = viewport.width / scroll.offsetWidth;
@@ -3270,6 +3271,12 @@ $(&#x27;win&#x27;).addEventListener(&#x27;mousedown&#x27;, e =&gt; {
   e.preventDefault();
   if(b.classList.contains(&#x27;pin-btn&#x27;)){ st.pinned=!st.pinned; render(); return; }
   if(!b.closest(&#x27;.current-tools&#x27;) &amp;&amp; b.classList.contains(&#x27;tog&#x27;)) b.classList.toggle(&#x27;on&#x27;);
+});
+$(&#x27;scroll&#x27;).addEventListener(&#x27;click&#x27;, event =&gt; {
+  if (st.reading || event.target.closest(&#x27;#currentFloating&#x27;)) return;
+  const headingSelected = Boolean(event.target.closest(&#x27;#currentHeading&#x27;));
+  $(&#x27;win&#x27;).dataset.headingSelected = String(headingSelected);
+  if (headingSelected) positionCurrentFloatingToolbar();
 });
 $(&#x27;scroll&#x27;).addEventListener(&#x27;scroll&#x27;, e =&gt; { const on=e.target.scrollTop&gt;4; $(&#x27;sheetTb&#x27;).classList.toggle(&#x27;scrolled&#x27;, on); $(&#x27;strip&#x27;).classList.toggle(&#x27;scrolled&#x27;, on); $(&#x27;win&#x27;).classList.toggle(&#x27;is-scrolled&#x27;, on); });
 
