@@ -2200,7 +2200,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     padding:var(--toolbar-padding) 0 var(--toolbar-padding) var(--toolbar-padding);
   }
   .mode-header .sheet-tb:has(&gt; .ftb){padding-left:var(--offset-offset_m,12px)}
-  .win:not(.mode-current) .ftb:not(.with-backing),.win:not(.mode-current) .ftb .grp:not(.toolbar-cloud),.win:not(.mode-current) .htb.round .part{gap:var(--command-gap)}
+  .win:not(.mode-current) .ftb:not(.with-backing),.win:not(.mode-current) .htb.round .part{gap:var(--command-gap)}
   .icon-style-control .preview-style-menu{left:0}
   .preview-selection .ib.current-style svg{color:inherit;transform:none}
   .ib.round{border-radius:100px}
@@ -2442,13 +2442,12 @@ html&gt;body{padding:0}&lt;/style&gt;
   .ftb.with-backing &gt; .merged + .sep{
     margin-inline-start:calc(var(--command-gap) - var(--toolbar-cloud-gap) - 6px)
   }
-  .ftb .toolbar-cloud.merged &gt; .grp{display:contents}
   .mode-grey .tb-strip .ftb.with-backing &gt; .toolbar-cloud{
     --cloud-padding:var(--offset-offset_3xs,2px);
-    gap:var(--command-gap);
     padding:var(--cloud-padding);
     border-radius:calc(var(--border-radius-border-radius_m,12px) + var(--cloud-padding));
   }
+  .mode-grey .tb-strip .ftb.with-backing &gt; .toolbar-cloud:not(.merged){gap:10px}
   .mode-grey .tb-strip .ftb.with-backing &gt; .toolbar-cloud.merged{padding-inline-start:var(--offset-offset_m,12px)}
   .mode-grey .tb-strip .ftb.with-backing &gt; .toolbar-cloud &gt; .sep{display:none}
   .mode-grey .toolbar-cloud .style-dd{left:0;margin-bottom:0}
