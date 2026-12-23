@@ -3170,7 +3170,8 @@ const backgroundOptions = settingsCard.querySelectorAll(&#x27;.opt[data-backgrou
 const collapseSwitch = settingsCard.querySelector(&#x27;[data-switch=&quot;collapse&quot;]&#x27;);
 const backingSwitch = settingsCard.querySelector(&#x27;[data-switch=&quot;backing&quot;]&#x27;);
 const backingRow = settingsCard.querySelector(&#x27;[data-switch-row=&quot;backing&quot;]&#x27;);
-const styleFieldColorOptions = settingsCard.querySelectorAll(&#x27;[data-style-field-color]&#x27;);
+const styleFieldColorRow = settingsCard.querySelector(&#x27;[aria-labelledby=&quot;styleFieldColorLabel&quot;]&#x27;);
+const styleFieldColorOptions = styleFieldColorRow.querySelectorAll(&#x27;[data-style-field-color]&#x27;);
 
 settingsCard.addEventListener(&#x27;click&#x27;, e =&gt; {
   const control = e.target.closest(&#x27;button&#x27;);
@@ -3209,6 +3210,7 @@ function syncPanel(){
     option.setAttribute(&#x27;aria-checked&#x27;, selected);
   });
   const styleFieldColor = $(&#x27;win&#x27;).dataset.styleFieldColor || &#x27;grey&#x27;;
+  styleFieldColorRow.classList.toggle(&#x27;hidden&#x27;, st.mode === &#x27;current&#x27;);
   styleFieldColorOptions.forEach(option =&gt; {
     const selected = option.dataset.styleFieldColor === styleFieldColor;
     option.disabled = reading || st.mode === &#x27;current&#x27;;
