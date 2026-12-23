@@ -3028,7 +3028,7 @@ scope.getElementById(&#x27;railR&#x27;).innerHTML = `
 scope.getElementById(&#x27;toc&#x27;).innerHTML = [20,20,20,16,16,16,20,20,20,16,12,16].map(w=&gt;`&lt;i style=&quot;width:${w}px&quot;&gt;&lt;/i&gt;`).join(&#x27;&#x27;);
 
 /* ---------- Состояние ---------- */
-const st = { previewLayout:false, layout:&#x27;current&#x27;, reading:null, mode:&#x27;current&#x27;, textStyle:0, previewTextStyle:0, color:&#x27;grey&#x27;, backing:false, collapse:{ current:false, header:true, nobg:false }, pinned:false, tocPinned:false, widPinned:false };
+const st = { previewLayout:false, layout:&#x27;current&#x27;, reading:null, mode:&#x27;current&#x27;, textStyle:0, previewTextStyle:0, color:&#x27;grey&#x27;, backing:false, collapse:{ current:false, header:true, nobg:false }, pinned:true, tocPinned:false, widPinned:false };
 
 const $ = id =&gt; scope.getElementById(id);
 const canSwitchDocumentMode = () =&gt; st.layout === &#x27;current&#x27; &amp;&amp; (!st.reading || st.reading === &#x27;current&#x27;);
@@ -3200,7 +3200,7 @@ settingsCard.addEventListener(&#x27;click&#x27;, e =&gt; {
   const { background, switch: setting } = control.dataset;
   if (background) {
     const mode = background === &#x27;current&#x27; || background === &#x27;nobg&#x27; ? background : &#x27;header&#x27;;
-    if (mode !== st.mode) st.pinned = false;
+    if (mode !== st.mode) st.pinned = st.collapse[mode];
     st.mode = mode;
     if (mode === &#x27;header&#x27;) st.color = background;
   } else if (setting === &#x27;backing&#x27;) {
