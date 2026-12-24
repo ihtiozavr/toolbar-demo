@@ -2157,10 +2157,10 @@ html&gt;body{padding:0}&lt;/style&gt;
   .win[data-active-button-color] :where(.ftb,.htb) .ib:not(.pin-btn):is(:hover,:active){
     background-color:var(--button-hover);
   }
-  .win[data-active-button-color] :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]):where(:not([data-heading-selected=&quot;false&quot;] .ftb [data-tip=&quot;Жирный&quot;])){
+  .win[data-active-button-color] :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]){
     background-color:var(--button-selected);
   }
-  .win[data-active-button-color=&quot;violet&quot;] :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]):where(:not([data-heading-selected=&quot;false&quot;] .ftb [data-tip=&quot;Жирный&quot;])){
+  .win[data-active-button-color=&quot;violet&quot;] :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]){
     color:var(--icon-info_icon-color);
   }
   .style-control{position:relative;flex:none}
@@ -3026,6 +3026,12 @@ function syncCurrentTopBold() {
   bold?.setAttribute(&#x27;aria-pressed&#x27;, $(&#x27;win&#x27;).dataset.headingSelected !== &#x27;false&#x27;);
 }
 
+function syncPreviewBold() {
+  const bold = $(&#x27;win&#x27;).querySelector(&#x27;.ftb .tog[data-tip=&quot;Жирный&quot;]&#x27;);
+  const headingSelected = $(&#x27;win&#x27;).dataset.headingSelected !== &#x27;false&#x27;;
+  bold?.classList.toggle(&#x27;on&#x27;, headingSelected &amp;&amp; Number(getComputedStyle($(&#x27;currentHeading&#x27;)).fontWeight) &gt;= 600);
+}
+
 function render(){
   const win=$(&#x27;win&#x27;), strip=$(&#x27;strip&#x27;), sheetTb=$(&#x27;sheetTb&#x27;), scroll=$(&#x27;scroll&#x27;);
   const scrollTop=scroll.scrollTop;
@@ -3092,6 +3098,7 @@ function render(){
   win.classList.toggle(&#x27;preview-selection&#x27;, previewSelection);
   updateCurrentHeadingStyle(st[activeTextStyle()]);
   syncCurrentTopBold();
+  syncPreviewBold();
   const showFloating = !reader &amp;&amp; st.layout === &#x27;current&#x27; &amp;&amp; !st.previewLayout;
   floating.classList.toggle(&#x27;hidden&#x27;, !showFloating);
   floating.innerHTML = showFloating ? currentFloatingToolbar() : &#x27;&#x27;;
@@ -3274,6 +3281,7 @@ scope.addEventListener(&#x27;click&#x27;, event =&gt; {
   st[activeTextStyle()] = style;
   const [label] = currentTextStyles[style];
   updateCurrentHeadingStyle(style);
+  if ($(&#x27;win&#x27;).dataset.headingSelected !== &#x27;false&#x27;) syncPreviewBold();
   for (const labelElement of scope.querySelectorAll(&#x27;.current-style &gt; span&#x27;)) labelElement.textContent = label;
   for (const choice of scope.querySelectorAll(&#x27;[data-text-style]&#x27;)) {
     choice.setAttribute(&#x27;aria-pressed&#x27;, Number(choice.dataset.textStyle) === style);
@@ -3297,8 +3305,11 @@ $(&#x27;win&#x27;).addEventListener(&#x27;mousedown&#x27;, e =&gt; {
 $(&#x27;scroll&#x27;).addEventListener(&#x27;click&#x27;, event =&gt; {
   if (st.reading || event.target.closest(&#x27;#currentFloating&#x27;)) return;
   const headingSelected = Boolean(event.target.closest(&#x27;#currentHeading&#x27;));
-  $(&#x27;win&#x27;).dataset.headingSelected = String(headingSelected);
+  const win = $(&#x27;win&#x27;);
+  const wasHeadingSelected = win.dataset.headingSelected !== &#x27;false&#x27;;
+  win.dataset.headingSelected = String(headingSelected);
   syncCurrentTopBold();
+  if (headingSelected !== wasHeadingSelected) syncPreviewBold();
   if (headingSelected) positionCurrentFloatingToolbar();
 });
 $(&#x27;scroll&#x27;).addEventListener(&#x27;scroll&#x27;, e =&gt; { const on=e.target.scrollTop&gt;4; $(&#x27;sheetTb&#x27;).classList.toggle(&#x27;scrolled&#x27;, on); $(&#x27;strip&#x27;).classList.toggle(&#x27;scrolled&#x27;, on); $(&#x27;win&#x27;).classList.toggle(&#x27;is-scrolled&#x27;, on); });
