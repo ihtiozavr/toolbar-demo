@@ -2292,7 +2292,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 }
 #settings .toolbar-appearance{display:flex;flex-direction:column;gap:6px}
 #settings .toolbar-settings-group{padding-bottom:8px}
-#settings .toolbar-settings-group .settings-title{padding-inline:2px;font-weight:600}
+#settings .toolbar-settings-group .settings-title{padding-inline:2px;font-size:16px;line-height:20px;font-weight:600}
 #settings .active-button-colors .color-swatch{
   background:linear-gradient(var(--button-selected),var(--button-selected)),var(--button-sample-background);
 }
@@ -2310,12 +2310,15 @@ html&gt;body{padding:0}&lt;/style&gt;
 .srow:not(.swrow) { flex-direction: column; align-items: stretch; }
 .srow + .srow { margin-top: 4px; }
 .srow .sl { min-width: 0; padding: 6px 0 0 2px; font-size: 13px; line-height: 16px; color: var(--ink); overflow-wrap: anywhere; }
+.srow:not(.swrow) .sl { font-size: 16px; line-height: 20px; }
 .srow.dim .so { opacity: .45; }
 .srow.swrow { align-items: center; min-height: 30px; padding: 0; }
 .srow.swrow .sl { flex: 0 0 clamp(90px, 30%, 100px); padding-top: 0; }
-.srow .so { display: flex; flex-direction: column; gap: 2px; }
+.srow .so { display: flex; flex-direction: column; gap: 2px; padding-inline-start: 8px; }
+.so .df-radio { column-gap: 4px; }
 .so .df-radio__box::before { content: none; }
 .color-swatch { flex: 0 0 12px; height: 12px; border-radius: 50%; }
+.df-radio:not(.is-on) .color-swatch { border: 1px solid var(--border-unaccented_border-color); }
 .df-radio.is-on .color-swatch { outline: 1.5px solid #f6733c; outline-offset: 1px; }
 .so .df-radio:focus-visible { outline: none; }
 .so .df-radio:focus-visible .df-radio__text { text-decoration: underline; }
