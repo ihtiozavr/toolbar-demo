@@ -2288,18 +2288,16 @@ html&gt;body{padding:0}&lt;/style&gt;
 #settings {
   gap:6px;
   --ink:var(--text-text-color);
-  --label:var(--text-label_text-color);
   --brand:#0085f2;
 }
 #settings .toolbar-appearance{display:flex;flex-direction:column;gap:6px}
 #settings .toolbar-settings-group{padding-bottom:8px}
 #settings .toolbar-settings-group .settings-title{padding-inline:2px;font-weight:600}
-#settings .sq{box-shadow:inset 0 0 0 1px rgba(0,0,0,.09)}
-#settings .active-button-colors .sq{
+#settings .active-button-colors .color-swatch{
   background:linear-gradient(var(--button-selected),var(--button-selected)),var(--button-sample-background);
 }
-#settings .sq.no-background{background:#fff linear-gradient(135deg,transparent 47%,#b9bfca 48% 52%,transparent 53%) center / 15px 15px no-repeat}
-#settings :is(.df-radio,.opt):disabled{opacity:.5;cursor:default}
+#settings .color-swatch.no-background{background:#fff linear-gradient(135deg,transparent 47%,#b9bfca 48% 52%,transparent 53%) center / 15px 15px no-repeat}
+#settings .df-radio:disabled{opacity:.5;cursor:default}
 .sw.swr { gap: 6px; }
 .sw:disabled { opacity: 0.5; cursor: default; }
 .sw { display: flex; align-items: center; gap: 5px; height: 24px; padding-left: 0; cursor: pointer; font-size: 14px; line-height: 17px; letter-spacing: -0.1974px; color: var(--ink); }
@@ -2308,9 +2306,6 @@ html&gt;body{padding:0}&lt;/style&gt;
 .sw.on .swt { background: #f6733c; }
 .sw.on .swt i { left: 10px; }
 .sw:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; border-radius: 4px; }
-.srow .opt { display: flex; align-items: center; gap: 4px; padding: 3px 4px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--border-unaccented_border-color); cursor: pointer; }
-.opt .oc { font-size: 11px; line-height: 12px; color: var(--label); white-space: nowrap; }
-.opt.on .oc { color: var(--ink); }
 .srow { display: flex; align-items: flex-start; gap: 6px; padding: 2px 0; }
 .srow:not(.swrow) { flex-direction: column; align-items: stretch; }
 .srow + .srow { margin-top: 4px; }
@@ -2318,11 +2313,12 @@ html&gt;body{padding:0}&lt;/style&gt;
 .srow.dim .so { opacity: .45; }
 .srow.swrow { align-items: center; min-height: 30px; padding: 0; }
 .srow.swrow .sl { flex: 0 0 clamp(90px, 30%, 100px); padding-top: 0; }
-.srow .so { display: flex; flex-wrap: wrap; gap: 8px; }
-.sq { flex: 0 0 18px; height: 18px; border-radius: 50%; }
-.opt.on { box-shadow: inset 0 0 0 1.5px #f6733c; }
-.opt:hover:not(.on,:disabled) { box-shadow: inset 0 0 0 1px #f6a27c; }
-.opt:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.srow .so { display: flex; flex-direction: column; gap: 2px; }
+.so .df-radio__box::before { content: none; }
+.color-swatch { flex: 0 0 12px; height: 12px; border-radius: 50%; }
+.df-radio.is-on .color-swatch { outline: 1.5px solid #f6733c; outline-offset: 1px; }
+.so .df-radio:focus-visible { outline: none; }
+.so .df-radio:focus-visible .df-radio__text { text-decoration: underline; }
   .df-subgroup{padding:4px 0 2px;font-size:12px;line-height:15px;letter-spacing:-.1692px;text-transform:uppercase;color:var(--text-label_text-color)}
   .df-subgroup:not(:first-child){padding-top:10px}
   .df-row{display:flex;gap:20px;flex-wrap:wrap}
@@ -3153,11 +3149,11 @@ settingsCard.innerHTML = `
       &lt;h3 class=&quot;settings-title&quot; id=&quot;toolbarColorsTitle&quot;&gt;Оформление&lt;/h3&gt;
       &lt;div class=&quot;srow&quot;&gt;
         &lt;span class=&quot;sl&quot;&gt;Фон&lt;/span&gt;
-        &lt;div class=&quot;so&quot;&gt;${toolbarBackgrounds.map(({ id, title, fill }) =&gt; `&lt;button class=&quot;opt&quot; type=&quot;button&quot; role=&quot;radio&quot; data-background=&quot;${id}&quot;&gt;&lt;span class=&quot;sq${fill ? &#x27;&#x27; : &#x27; no-background&#x27;}&quot;${fill ? ` style=&quot;background:${fill}&quot;` : &#x27;&#x27;}&gt;&lt;/span&gt;&lt;span class=&quot;oc&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+        &lt;div class=&quot;so&quot;&gt;${toolbarBackgrounds.map(({ id, title, fill }) =&gt; `&lt;button class=&quot;df-radio&quot; type=&quot;button&quot; role=&quot;radio&quot; data-background=&quot;${id}&quot;&gt;&lt;span class=&quot;df-radio__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;color-swatch${fill ? &#x27;&#x27; : &#x27; no-background&#x27;}&quot;${fill ? ` style=&quot;background:${fill}&quot;` : &#x27;&#x27;}&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;df-radio__text&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
       &lt;/div&gt;
       &lt;div class=&quot;srow active-button-colors&quot; role=&quot;group&quot; aria-labelledby=&quot;activeButtonColorLabel&quot;&gt;
         &lt;span class=&quot;sl&quot; id=&quot;activeButtonColorLabel&quot;&gt;Цвет активной кнопки&lt;/span&gt;
-        &lt;div class=&quot;so&quot;&gt;${[[&#x27;violet&#x27;, &#x27;Фиолетовый&#x27;], [&#x27;white&#x27;, &#x27;Белый&#x27;], [&#x27;grey&#x27;, &#x27;Серый&#x27;]].map(([color, title]) =&gt; `&lt;button class=&quot;opt&quot; type=&quot;button&quot; data-active-button-color=&quot;${color}&quot;&gt;&lt;span class=&quot;sq&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;oc&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+        &lt;div class=&quot;so&quot;&gt;${[[&#x27;violet&#x27;, &#x27;Фиолетовый&#x27;], [&#x27;white&#x27;, &#x27;Белый&#x27;], [&#x27;grey&#x27;, &#x27;Серый&#x27;]].map(([color, title]) =&gt; `&lt;button class=&quot;df-radio&quot; type=&quot;button&quot; data-active-button-color=&quot;${color}&quot;&gt;&lt;span class=&quot;df-radio__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;color-swatch&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;df-radio__text&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
       &lt;/div&gt;
     &lt;/section&gt;
   &lt;/div&gt;
@@ -3173,7 +3169,7 @@ toolbarOptions.append(settingsCard);
 frame.panel.firstElementChild.append(toolbarOptions);
 
 const currentBackground = settingsCard.querySelector(&#x27;[data-background=&quot;current&quot;]&#x27;);
-const backgroundOptions = settingsCard.querySelectorAll(&#x27;.opt[data-background]&#x27;);
+const backgroundOptions = settingsCard.querySelectorAll(&#x27;.so [data-background]&#x27;);
 const collapseSwitch = settingsCard.querySelector(&#x27;[data-switch=&quot;collapse&quot;]&#x27;);
 const backingSwitch = settingsCard.querySelector(&#x27;[data-switch=&quot;backing&quot;]&#x27;);
 const backingRow = settingsCard.querySelector(&#x27;[data-switch-row=&quot;backing&quot;]&#x27;);
@@ -3213,7 +3209,7 @@ function syncPanel(){
   backgroundOptions.forEach(option =&gt; {
     const selected = option.dataset.background === selectedBackground;
     option.disabled = reading;
-    option.classList.toggle(&#x27;on&#x27;, selected);
+    option.classList.toggle(&#x27;is-on&#x27;, selected);
     option.setAttribute(&#x27;aria-checked&#x27;, selected);
   });
   const win = $(&#x27;win&#x27;);
@@ -3226,7 +3222,7 @@ function syncPanel(){
   activeButtonColorOptions.forEach(option =&gt; {
     const selected = option.dataset.activeButtonColor === st.activeButtonColor;
     option.disabled = reading || !showActiveButtonColors;
-    option.classList.toggle(&#x27;on&#x27;, selected);
+    option.classList.toggle(&#x27;is-on&#x27;, selected);
     option.setAttribute(&#x27;aria-pressed&#x27;, selected);
   });
   collapseSwitch.disabled = reading || st.mode === &#x27;current&#x27;;
