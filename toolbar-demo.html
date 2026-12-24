@@ -3050,11 +3050,11 @@ function render(){
   } else if(st.mode!==&#x27;header&#x27; &amp;&amp; compactToolbar){
     win.classList.add(&#x27;mode-header&#x27;); center = headerToolbar(&#x27;grey&#x27;, st.mode === &#x27;nobg&#x27; &amp;&amp; !st.backing);
 
-    badge=({current:&#x27;Как сейчас&#x27;,nobg:&#x27;Без фона&#x27;}[st.mode])+&#x27; · свёрнут в шапку&#x27;;
+    badge=({current:&#x27;Как было&#x27;,nobg:&#x27;Без фона&#x27;}[st.mode])+&#x27; · свёрнут в шапку&#x27;;
   } else if(st.mode===&#x27;current&#x27;){
     win.classList.add(&#x27;mode-current&#x27;);
     sheetTb.classList.remove(&#x27;hidden&#x27;); sheetTb.innerHTML=currentToolbar();
-    badge=&#x27;Как сейчас&#x27;+(coll?&#x27; · развёрнут&#x27;:&#x27;&#x27;);
+    badge=&#x27;Как было&#x27;+(coll?&#x27; · развёрнут&#x27;:&#x27;&#x27;);
   } else if (st.mode === &#x27;nobg&#x27;) {
     win.classList.add(&#x27;mode-grey&#x27;);
     strip.innerHTML = fullToolbar(coll, st.backing);
@@ -3147,7 +3147,7 @@ settingsCard.innerHTML = `
   &lt;h2 class=&quot;settings-title&quot; id=&quot;toolbarAppearanceTitle&quot;&gt;Оформление тулбара&lt;/h2&gt;
   &lt;div class=&quot;toolbar-appearance&quot; role=&quot;radiogroup&quot; aria-labelledby=&quot;toolbarAppearanceTitle&quot;&gt;
     &lt;div class=&quot;df-options&quot;&gt;
-      &lt;button class=&quot;df-radio&quot; type=&quot;button&quot; role=&quot;radio&quot; data-background=&quot;current&quot;&gt;&lt;span class=&quot;df-radio__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;df-radio__text&quot;&gt;Как сейчас&lt;/span&gt;&lt;/button&gt;
+      &lt;button class=&quot;df-radio&quot; type=&quot;button&quot; role=&quot;radio&quot; data-background=&quot;current&quot;&gt;&lt;span class=&quot;df-radio__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;df-radio__text&quot;&gt;Как было&lt;/span&gt;&lt;/button&gt;
     &lt;/div&gt;
     &lt;section class=&quot;df-options toolbar-settings-group&quot; aria-labelledby=&quot;toolbarColorsTitle&quot;&gt;
       &lt;h3 class=&quot;settings-title&quot; id=&quot;toolbarColorsTitle&quot;&gt;Оформление&lt;/h3&gt;
