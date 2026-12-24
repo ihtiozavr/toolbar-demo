@@ -2318,7 +2318,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 .srow.dim .so { opacity: .45; }
 .srow.swrow { align-items: center; min-height: 30px; padding: 0; }
 .srow.swrow .sl { flex: 0 0 clamp(90px, 30%, 100px); padding-top: 0; }
-.srow .so { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.srow .so { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 306px; }
 .srow .opt { min-width: 0; }
 .sq { position: relative; display: block; width: 26px; height: 26px; border-radius: 6px; overflow: visible; }
 .sq svg, .sq i { position: absolute; }
@@ -3007,7 +3007,7 @@ scope.getElementById(&#x27;railR&#x27;).innerHTML = `
 scope.getElementById(&#x27;toc&#x27;).innerHTML = [20,20,20,16,16,16,20,20,20,16,12,16].map(w=&gt;`&lt;i style=&quot;width:${w}px&quot;&gt;&lt;/i&gt;`).join(&#x27;&#x27;);
 
 /* ---------- Состояние ---------- */
-const st = { previewLayout:false, layout:&#x27;current&#x27;, reading:null, mode:&#x27;current&#x27;, textStyle:0, previewTextStyle:0, color:&#x27;grey&#x27;, activeButtonColor:&#x27;violet&#x27;, backing:false, collapse:{ current:false, header:true, nobg:false }, pinned:true, tocPinned:false, widPinned:false };
+const st = { previewLayout:false, layout:&#x27;current&#x27;, reading:null, mode:&#x27;header&#x27;, textStyle:0, previewTextStyle:0, color:&#x27;grey&#x27;, activeButtonColor:&#x27;violet&#x27;, backing:false, collapse:{ current:false, header:true, nobg:false }, pinned:true, tocPinned:false, widPinned:false };
 
 const $ = id =&gt; scope.getElementById(id);
 const canSwitchDocumentMode = () =&gt; st.layout === &#x27;current&#x27; &amp;&amp; (!st.reading || st.reading === &#x27;current&#x27;);
@@ -3160,7 +3160,7 @@ settingsCard.innerHTML = `
       &lt;/div&gt;
       &lt;div class=&quot;srow active-button-colors&quot; role=&quot;group&quot; aria-labelledby=&quot;activeButtonColorLabel&quot;&gt;
         &lt;span class=&quot;sl&quot; id=&quot;activeButtonColorLabel&quot;&gt;Цвет активной кнопки&lt;/span&gt;
-        &lt;div class=&quot;so&quot;&gt;${[[&#x27;white&#x27;, &#x27;Белый&#x27;], [&#x27;violet&#x27;, &#x27;Фиолетовый&#x27;], [&#x27;grey&#x27;, &#x27;Серый&#x27;]].map(([color, title]) =&gt; `&lt;button class=&quot;opt&quot; type=&quot;button&quot; data-active-button-color=&quot;${color}&quot;&gt;&lt;span class=&quot;sq&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;oc&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+        &lt;div class=&quot;so&quot;&gt;${[[&#x27;violet&#x27;, &#x27;Фиолетовый&#x27;], [&#x27;white&#x27;, &#x27;Белый&#x27;], [&#x27;grey&#x27;, &#x27;Серый&#x27;]].map(([color, title]) =&gt; `&lt;button class=&quot;opt&quot; type=&quot;button&quot; data-active-button-color=&quot;${color}&quot;&gt;&lt;span class=&quot;sq&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;oc&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
       &lt;/div&gt;
     &lt;/section&gt;
   &lt;/div&gt;
