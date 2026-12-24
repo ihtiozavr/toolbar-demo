@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJCSURBVFhH7ZfLTttAFIb9bn2OXjZlQVXxDl20BVTlwhbIBRektFWBdk0LC1ZUKiuqEhM2URbJJrHHuTjK3zm2JxoP4zGpwCzaSJ/m+Ixz5otnPHYs13UfzWazV8PhMHdoXIsx9g4P+LHIhALf93Pnv8C/JzBUYqPAaDSaM06JTfC6N2qqpApQAc91MRgMErgKcl4+j+C3d1hHrquiFZhOp/h1cYGtzU3UalXUa7V5W68T9SjWQX2carWCvd1d9Ho9jMfjxKAyWgG+O+HH2RnWVldRLpVuRUnE5agtFgrY2Cij0+kgmEwSg8poBWju+PaM6+sWWq0rDrWL4TgO2u125jrQChD0RZqKRQnkOAgSNXWkCuSFVoAx3hFQ5z3A61J9o0DATzpxfCx9ZHj+WWE/41jkNHmqd+KwsL5RgEwff2CwnnqwlmNeCHh+jnK8TMS5MI7zgmcMTz6xsL5RIJj4OL1iWNn38PKQRXyR+Kocp+UUVg4YTltRfaPAva4BPnjmGsiTVAHaw+X7+zaYttw0tAIjvgn1+300m81MnJjLy9/odruZDx8VrQA9C46Pv+Ptm9coFYucQoyI5Vwh3PvX19fQaDQw4fs+r5cYxIRWgC7n+flPbG9vwd7ZwXvbhm1HrYgFIletVPDt6CgSkAbIQitA0HzS89zzPDCO3Kbl6EVFrmGCJFPfiMQvoLVAc3oTfT7r0ou6YvBUgTxJCMiG6ol3hfjl4jghIJ+4KCZpU18uAiriKhB3JvC3hAIP++8Y+ANU4Oii5kWhPQAAAABJRU5ErkJggg==">
 <title>Тулбар SabyDoc</title>
-<style>:root{color-scheme:light dark;background:#dddce1}html,body{margin:0}body{box-sizing:border-box;background:inherit}iframe{display:block;width:100%;height:100dvh;border:0}</style>
+<style>:root{color-scheme:light dark;background:#dddce1}html,body{margin:0}body{box-sizing:border-box;background:inherit}iframe{display:block;width:1968px;height:900px;border:0}</style>
 
 </head>
 <body>
@@ -4110,7 +4110,7 @@ render();
       return;
     }
     if (data.type === "height") {
-      // The standalone demo fills the live viewport and scrolls within its iframe.
+      // The standalone demo uses a fixed frame and scrolls on the outer page.
       if (!isShare) return;
       const height = data.height;
       if (
