@@ -2141,20 +2141,26 @@ html&gt;body{padding:0}&lt;/style&gt;
   .current-floating .ib[aria-pressed=&quot;true&quot;]{color:var(--icon-info_icon-color)}
   .current-floating .ib[aria-pressed=&quot;true&quot;]:hover:not(:active){background:var(--tool-selected)}
   .current-floating .sep{display:none}
-  [data-active-button-color=&quot;white&quot;]{
+  [data-hover-button-color=&quot;white&quot;]{
     --button-hover:var(--background-opacity-translucent_hover_background-color_light);
+  }
+  [data-active-button-color=&quot;white&quot;]{
     --button-selected:var(--background-opacity-translucent_active_background-color_light);
   }
-  [data-active-button-color=&quot;violet&quot;]{
+  [data-hover-button-color=&quot;violet&quot;]{
     --button-hover:var(--background-info_hover_background-color);
+  }
+  [data-active-button-color=&quot;violet&quot;]{
     --button-selected:var(--background-info_active_background-color);
+  }
+  [data-hover-button-color=&quot;grey&quot;]{
+    --button-hover:#33333308;
   }
   [data-active-button-color=&quot;grey&quot;]{
     /* Эксперимент с меньшей непрозрачностью background-contrast-pale. */
-    --button-hover:#33333308;
     --button-selected:#33333312;
   }
-  .win[data-active-button-color] :where(.ftb,.htb) .ib:not(.pin-btn):is(:hover,:active){
+  .win[data-hover-button-color] :where(.ftb,.htb) .ib:not(.pin-btn,.on,[aria-pressed=&quot;true&quot;]):is(:hover,:active){
     background-color:var(--button-hover);
   }
   .win[data-active-button-color] :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]){
@@ -2297,6 +2303,9 @@ html&gt;body{padding:0}&lt;/style&gt;
 #settings .toolbar-settings-group .settings-title{padding:0;font-size:16px;line-height:20px;font-weight:600}
 #settings .active-button-colors .color-swatch{
   background:linear-gradient(var(--button-selected),var(--button-selected)),var(--button-sample-background);
+}
+#settings .hover-button-colors .color-swatch{
+  background:linear-gradient(var(--button-hover),var(--button-hover)),var(--button-sample-background);
 }
 #settings .color-swatch.no-background{background:#fff linear-gradient(135deg,transparent 47%,#b9bfca 48% 52%,transparent 53%) center / 15px 15px no-repeat}
 #settings .df-radio:disabled{opacity:.5;cursor:default}
@@ -3006,7 +3015,7 @@ scope.getElementById(&#x27;railR&#x27;).innerHTML = `
 scope.getElementById(&#x27;toc&#x27;).innerHTML = [20,20,20,16,16,16,20,20,20,16,12,16].map(w=&gt;`&lt;i style=&quot;width:${w}px&quot;&gt;&lt;/i&gt;`).join(&#x27;&#x27;);
 
 /* ---------- Состояние ---------- */
-const st = { previewLayout:false, layout:&#x27;current&#x27;, reading:null, mode:&#x27;header&#x27;, textStyle:0, previewTextStyle:0, color:&#x27;grey&#x27;, activeButtonColor:&#x27;violet&#x27;, backing:false, collapse:{ current:false, header:true, nobg:false }, pinned:true, tocPinned:false, widPinned:false };
+const st = { previewLayout:false, layout:&#x27;current&#x27;, reading:null, mode:&#x27;header&#x27;, textStyle:0, previewTextStyle:0, color:&#x27;grey&#x27;, activeButtonColor:&#x27;violet&#x27;, hoverButtonColor:&#x27;violet&#x27;, backing:false, collapse:{ current:false, header:true, nobg:false }, pinned:true, tocPinned:false, widPinned:false };
 
 const $ = id =&gt; scope.getElementById(id);
 const canSwitchDocumentMode = () =&gt; st.layout === &#x27;current&#x27; &amp;&amp; (!st.reading || st.reading === &#x27;current&#x27;);
@@ -3150,6 +3159,10 @@ const toolbarSwitch = (key, title) =&gt; `&lt;div class=&quot;srow swrow&quot; d
   &lt;span class=&quot;sl&quot;&gt;${title}&lt;/span&gt;
   &lt;button class=&quot;sw&quot; type=&quot;button&quot; role=&quot;switch&quot; aria-label=&quot;${title}&quot; data-switch=&quot;${key}&quot;&gt;&lt;span class=&quot;swt&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/button&gt;
 &lt;/div&gt;`;
+const toolbarButtonColors = (type, label) =&gt; `&lt;div class=&quot;srow ${type}-button-colors&quot; role=&quot;group&quot; aria-labelledby=&quot;${type}ButtonColorLabel&quot;&gt;
+  &lt;span class=&quot;sl&quot; id=&quot;${type}ButtonColorLabel&quot;&gt;${label}&lt;/span&gt;
+  &lt;div class=&quot;so&quot;&gt;${[[&#x27;violet&#x27;, &#x27;Фиолетовый&#x27;], [&#x27;white&#x27;, &#x27;Белый&#x27;], [&#x27;grey&#x27;, &#x27;Серый&#x27;]].map(([color, title]) =&gt; `&lt;button class=&quot;df-radio&quot; type=&quot;button&quot; data-${type}-button-color=&quot;${color}&quot;&gt;&lt;span class=&quot;df-radio__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;color-swatch&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;df-radio__text&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+&lt;/div&gt;`;
 const settingsCard = document.createElement(&#x27;section&#x27;);
 settingsCard.id = &#x27;settings&#x27;;
 settingsCard.innerHTML = `
@@ -3164,10 +3177,8 @@ settingsCard.innerHTML = `
         &lt;span class=&quot;sl&quot;&gt;Фон&lt;/span&gt;
         &lt;div class=&quot;so&quot;&gt;${toolbarBackgrounds.map(({ id, title, fill }) =&gt; `&lt;button class=&quot;df-radio&quot; type=&quot;button&quot; role=&quot;radio&quot; data-background=&quot;${id}&quot;&gt;&lt;span class=&quot;df-radio__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;color-swatch${fill ? &#x27;&#x27; : &#x27; no-background&#x27;}&quot;${fill ? ` style=&quot;background:${fill}&quot;` : &#x27;&#x27;}&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;df-radio__text&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
       &lt;/div&gt;
-      &lt;div class=&quot;srow active-button-colors&quot; role=&quot;group&quot; aria-labelledby=&quot;activeButtonColorLabel&quot;&gt;
-        &lt;span class=&quot;sl&quot; id=&quot;activeButtonColorLabel&quot;&gt;Цвет активной кнопки&lt;/span&gt;
-        &lt;div class=&quot;so&quot;&gt;${[[&#x27;violet&#x27;, &#x27;Фиолетовый&#x27;], [&#x27;white&#x27;, &#x27;Белый&#x27;], [&#x27;grey&#x27;, &#x27;Серый&#x27;]].map(([color, title]) =&gt; `&lt;button class=&quot;df-radio&quot; type=&quot;button&quot; data-active-button-color=&quot;${color}&quot;&gt;&lt;span class=&quot;df-radio__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;color-swatch&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;df-radio__text&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
-      &lt;/div&gt;
+      ${toolbarButtonColors(&#x27;active&#x27;, &#x27;Цвет активной кнопки&#x27;)}
+      ${toolbarButtonColors(&#x27;hover&#x27;, &#x27;Цвет ховера&#x27;)}
     &lt;/section&gt;
   &lt;/div&gt;
   &lt;section class=&quot;df-options toolbar-settings-group&quot; aria-labelledby=&quot;toolbarLayoutTitle&quot;&gt;
@@ -3186,14 +3197,17 @@ const backgroundOptions = settingsCard.querySelectorAll(&#x27;.so [data-backgrou
 const collapseSwitch = settingsCard.querySelector(&#x27;[data-switch=&quot;collapse&quot;]&#x27;);
 const backingSwitch = settingsCard.querySelector(&#x27;[data-switch=&quot;backing&quot;]&#x27;);
 const backingRow = settingsCard.querySelector(&#x27;[data-switch-row=&quot;backing&quot;]&#x27;);
-const activeButtonColorRow = settingsCard.querySelector(&#x27;.active-button-colors&#x27;);
-const activeButtonColorOptions = activeButtonColorRow.querySelectorAll(&#x27;[data-active-button-color]&#x27;);
+const buttonColorRows = {
+  activeButtonColor: settingsCard.querySelector(&#x27;.active-button-colors&#x27;),
+  hoverButtonColor: settingsCard.querySelector(&#x27;.hover-button-colors&#x27;)
+};
 
 settingsCard.addEventListener(&#x27;click&#x27;, e =&gt; {
   const control = e.target.closest(&#x27;button&#x27;);
   if (st.reading || !control || control.disabled) return;
-  if (control.dataset.activeButtonColor) {
-    st.activeButtonColor = control.dataset.activeButtonColor;
+  for (const key of Object.keys(buttonColorRows)) {
+    if (!control.dataset[key]) continue;
+    st[key] = control.dataset[key];
     syncPanel();
     return;
   }
@@ -3226,18 +3240,20 @@ function syncPanel(){
     option.setAttribute(&#x27;aria-checked&#x27;, selected);
   });
   const win = $(&#x27;win&#x27;);
-  const showActiveButtonColors = st.mode !== &#x27;current&#x27;;
-  if (showActiveButtonColors) win.dataset.activeButtonColor = st.activeButtonColor;
-  else delete win.dataset.activeButtonColor;
-  activeButtonColorRow.classList.toggle(&#x27;hidden&#x27;, !showActiveButtonColors);
+  const showButtonColors = st.mode !== &#x27;current&#x27;;
   const sampleBackground = toolbarBackgrounds.find(option =&gt; option.id === selectedBackground)?.fill;
-  activeButtonColorRow.style.setProperty(&#x27;--button-sample-background&#x27;, sampleBackground || &#x27;var(--background-background-color)&#x27;);
-  activeButtonColorOptions.forEach(option =&gt; {
-    const selected = option.dataset.activeButtonColor === st.activeButtonColor;
-    option.disabled = reading || !showActiveButtonColors;
-    option.classList.toggle(&#x27;is-on&#x27;, selected);
-    option.setAttribute(&#x27;aria-pressed&#x27;, selected);
-  });
+  for (const [key, row] of Object.entries(buttonColorRows)) {
+    if (showButtonColors) win.dataset[key] = st[key];
+    else delete win.dataset[key];
+    row.classList.toggle(&#x27;hidden&#x27;, !showButtonColors);
+    row.style.setProperty(&#x27;--button-sample-background&#x27;, sampleBackground || &#x27;var(--background-background-color)&#x27;);
+    row.querySelectorAll(&#x27;.df-radio&#x27;).forEach(option =&gt; {
+      const selected = option.dataset[key] === st[key];
+      option.disabled = reading || !showButtonColors;
+      option.classList.toggle(&#x27;is-on&#x27;, selected);
+      option.setAttribute(&#x27;aria-pressed&#x27;, selected);
+    });
+  }
   collapseSwitch.disabled = reading || st.mode === &#x27;current&#x27;;
   collapseSwitch.classList.toggle(&#x27;on&#x27;, st.collapse[st.mode]);
   collapseSwitch.setAttribute(&#x27;aria-checked&#x27;, st.collapse[st.mode]);
