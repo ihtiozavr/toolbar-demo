@@ -2309,9 +2309,10 @@ html&gt;body{padding:0}&lt;/style&gt;
   --brand:#0085f2;
 }
 #settings > .settings-title{margin-bottom:var(--offset-offset_s,8px)}
-#settings .toolbar-appearance{display:flex;flex-direction:column;gap:var(--offset-offset_l,16px)}
+#settings .toolbar-appearance{display:flex;flex-direction:column;gap:6px}
+#settings .toolbar-appearance .sl{color:var(--text-label_text-color);text-transform:uppercase}
 #settings .toolbar-settings-group{gap:var(--offset-offset_m,12px);padding:var(--offset-offset_l,16px)}
-#settings > .toolbar-settings-group{margin-top:var(--offset-offset_l,16px)}
+#settings > .toolbar-settings-group{margin-top:6px}
 #settings .toolbar-settings-group .settings-title{padding:0;font-size:16px;line-height:20px;font-weight:600}
 #settings .active-button-colors .color-swatch{
   background:linear-gradient(var(--button-selected),var(--button-selected)),var(--button-sample-background);
@@ -3164,8 +3165,8 @@ frame.root.addEventListener(&#x27;keydown&#x27;, event =&gt; {
 /* ---- окно настроек ---- */
 const toolbarBackgrounds = [
   { id:&#x27;grey&#x27;, title:&#x27;Серый&#x27;, fill:&#x27;var(--tb)&#x27; },
-  { id:&#x27;none&#x27;, title:&#x27;Белый&#x27;, fill:&#x27;var(--background-background-color)&#x27; },
   { id:&#x27;violet&#x27;, title:&#x27;Фиолетовый&#x27;, fill:&#x27;var(--info-bg)&#x27; },
+  { id:&#x27;none&#x27;, title:&#x27;Белый&#x27;, fill:&#x27;var(--background-background-color)&#x27; },
   { id:&#x27;nobg&#x27;, title:&#x27;Без фона&#x27; }
 ];
 const toolbarSwitch = (key, title) =&gt; `&lt;div class=&quot;srow swrow&quot; data-switch-row=&quot;${key}&quot;&gt;
@@ -3174,7 +3175,7 @@ const toolbarSwitch = (key, title) =&gt; `&lt;div class=&quot;srow swrow&quot; d
 &lt;/div&gt;`;
 const toolbarButtonColors = (type, label) =&gt; {
   const whiteOptions = type === &#x27;active&#x27;
-    ? [[&#x27;white-1&#x27;, &#x27;Белый 1&#x27;], [&#x27;white-2&#x27;, &#x27;Белый 2&#x27;]]
+    ? [[&#x27;white-1&#x27;, &#x27;Белый с фиолетовым&#x27;], [&#x27;white-2&#x27;, &#x27;Белый с серым&#x27;]]
     : [[&#x27;white&#x27;, &#x27;Белый&#x27;]];
   return `&lt;div class=&quot;srow ${type}-button-colors&quot; role=&quot;group&quot; aria-labelledby=&quot;${type}ButtonColorLabel&quot;&gt;
   &lt;span class=&quot;sl&quot; id=&quot;${type}ButtonColorLabel&quot;&gt;${label}&lt;/span&gt;
