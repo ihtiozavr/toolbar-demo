@@ -2144,8 +2144,16 @@ html&gt;body{padding:0}&lt;/style&gt;
   [data-hover-button-color=&quot;white&quot;]{
     --button-hover:var(--background-opacity-translucent_hover_background-color_light);
   }
-  [data-active-button-color=&quot;white&quot;]{
-    --button-selected:var(--background-opacity-translucent_active_background-color_light);
+  :is([data-active-button-color=&quot;white-1&quot;],[data-active-button-color=&quot;white-2&quot;]){
+    --button-selected:var(--background-background-color);
+  }
+  [data-active-button-color=&quot;white-1&quot;]{
+    --button-selected-border:#EEEBFF;
+    --button-selected-icon:#5A49AB;
+  }
+  [data-active-button-color=&quot;white-2&quot;]{
+    --button-selected-border:#EAEAEA;
+    --button-selected-icon:#000000;
   }
   [data-hover-button-color=&quot;violet&quot;]{
     --button-hover:var(--background-info_hover_background-color);
@@ -2165,6 +2173,10 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   .win[data-active-button-color] :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]){
     background-color:var(--button-selected);
+  }
+  .win:is([data-active-button-color=&quot;white-1&quot;],[data-active-button-color=&quot;white-2&quot;]) :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]){
+    box-shadow:inset 0 0 0 1px var(--button-selected-border);
+    color:var(--button-selected-icon);
   }
   .win[data-active-button-color=&quot;violet&quot;] :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]){
     color:var(--icon-info_icon-color);
@@ -2328,8 +2340,9 @@ html&gt;body{padding:0}&lt;/style&gt;
 .so .df-radio { column-gap: var(--offset-offset_3xs,2px); }
 .so .df-radio__box::before { content: none; }
 .color-swatch { flex: 0 0 12px; height: 12px; border-radius: 50%; }
-.df-radio:not(.is-on) .color-swatch { border: 1px solid var(--border-unaccented_border-color); }
+.df-radio:not(.is-on) .color-swatch { border: 1px solid var(--button-selected-border, var(--border-unaccented_border-color)); }
 .df-radio.is-on .color-swatch { outline: 1.5px solid #f6733c; outline-offset: 1px; }
+.active-button-colors .df-radio.is-on .color-swatch { box-shadow: inset 0 0 0 1px var(--button-selected-border); }
 .so .df-radio:focus-visible { outline: none; }
 .so .df-radio:focus-visible .df-radio__text { text-decoration: underline; }
   .df-subgroup{padding:4px 0 2px;font-size:12px;line-height:15px;letter-spacing:-.1692px;text-transform:uppercase;color:var(--text-label_text-color)}
@@ -3159,10 +3172,15 @@ const toolbarSwitch = (key, title) =&gt; `&lt;div class=&quot;srow swrow&quot; d
   &lt;span class=&quot;sl&quot;&gt;${title}&lt;/span&gt;
   &lt;button class=&quot;sw&quot; type=&quot;button&quot; role=&quot;switch&quot; aria-label=&quot;${title}&quot; data-switch=&quot;${key}&quot;&gt;&lt;span class=&quot;swt&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/button&gt;
 &lt;/div&gt;`;
-const toolbarButtonColors = (type, label) =&gt; `&lt;div class=&quot;srow ${type}-button-colors&quot; role=&quot;group&quot; aria-labelledby=&quot;${type}ButtonColorLabel&quot;&gt;
+const toolbarButtonColors = (type, label) =&gt; {
+  const whiteOptions = type === &#x27;active&#x27;
+    ? [[&#x27;white-1&#x27;, &#x27;Белый 1&#x27;], [&#x27;white-2&#x27;, &#x27;Белый 2&#x27;]]
+    : [[&#x27;white&#x27;, &#x27;Белый&#x27;]];
+  return `&lt;div class=&quot;srow ${type}-button-colors&quot; role=&quot;group&quot; aria-labelledby=&quot;${type}ButtonColorLabel&quot;&gt;
   &lt;span class=&quot;sl&quot; id=&quot;${type}ButtonColorLabel&quot;&gt;${label}&lt;/span&gt;
-  &lt;div class=&quot;so&quot;&gt;${[[&#x27;violet&#x27;, &#x27;Фиолетовый&#x27;], [&#x27;white&#x27;, &#x27;Белый&#x27;], [&#x27;grey&#x27;, &#x27;Серый&#x27;]].map(([color, title]) =&gt; `&lt;button class=&quot;df-radio&quot; type=&quot;button&quot; data-${type}-button-color=&quot;${color}&quot;&gt;&lt;span class=&quot;df-radio__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;color-swatch&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;df-radio__text&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+  &lt;div class=&quot;so&quot;&gt;${[[&#x27;violet&#x27;, &#x27;Фиолетовый&#x27;], ...whiteOptions, [&#x27;grey&#x27;, &#x27;Серый&#x27;]].map(([color, title]) =&gt; `&lt;button class=&quot;df-radio&quot; type=&quot;button&quot; data-${type}-button-color=&quot;${color}&quot;&gt;&lt;span class=&quot;df-radio__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;color-swatch&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;df-radio__text&quot;&gt;${title}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
 &lt;/div&gt;`;
+};
 const settingsCard = document.createElement(&#x27;section&#x27;);
 settingsCard.id = &#x27;settings&#x27;;
 settingsCard.innerHTML = `
