@@ -2293,7 +2293,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 }
 #settings .toolbar-appearance{display:flex;flex-direction:column;gap:6px}
 #settings .toolbar-settings-group{padding-bottom:8px}
-#settings .toolbar-settings-group .settings-title{padding-inline:2px}
+#settings .toolbar-settings-group .settings-title{padding-inline:2px;font-weight:600}
 #settings .sq{box-shadow:inset 0 0 0 1px rgba(0,0,0,.09)}
 #settings .active-button-colors .sq{
   background:linear-gradient(var(--button-selected),var(--button-selected)),var(--button-sample-background);
@@ -2312,19 +2312,20 @@ html&gt;body{padding:0}&lt;/style&gt;
 .opt .oc { font-size: 12px; line-height: 13px; color: var(--label); text-align: center; }
 .opt.on .oc { color: var(--ink); }
 .srow { display: flex; align-items: flex-start; gap: 6px; padding: 2px 0; }
+.srow:not(.swrow) { flex-direction: column; align-items: stretch; }
 .srow + .srow { margin-top: 4px; }
-.srow .sl { flex: 0 0 min(100px, 30%); min-width: 0; padding: 6px 0 0 2px; font-size: 13px; line-height: 16px; color: var(--ink); }
+.srow .sl { min-width: 0; padding: 6px 0 0 2px; font-size: 13px; line-height: 16px; color: var(--ink); overflow-wrap: anywhere; }
 .srow.dim .so { opacity: .45; }
-.srow.swrow { align-items: center; height: 30px; padding: 0; }
-.srow.swrow .sl { padding-top: 0; }
-.srow .so { display: flex; flex: 1; min-width: 0; flex-wrap: wrap; gap: 8px 12px; padding-top: 2px; }
-.srow .opt { align-items: flex-start; min-width: 26px; max-width: 100%; }
+.srow.swrow { align-items: center; min-height: 30px; padding: 0; }
+.srow.swrow .sl { flex: 0 0 clamp(90px, 30%, 100px); padding-top: 0; }
+.srow .so { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.srow .opt { min-width: 0; }
 .sq { position: relative; display: block; width: 26px; height: 26px; border-radius: 6px; overflow: visible; }
 .sq svg, .sq i { position: absolute; }
 .opt.on .sq { outline: 1.5px solid #f6733c; outline-offset: 1px; }
 .opt:hover:not(.on,:disabled) .sq { outline: 1px solid #f6a27c; outline-offset: 1px; }
 .opt:focus-visible .sq { outline: 2px solid var(--brand); outline-offset: 2px; }
-.srow .opt .oc { font-size: 11px; line-height: 12px; text-align: left; overflow-wrap: anywhere; }
+.srow .opt .oc { max-width: 100%; font-size: 11px; line-height: 12px; overflow-wrap: anywhere; }
   .df-subgroup{padding:4px 0 2px;font-size:12px;line-height:15px;letter-spacing:-.1692px;text-transform:uppercase;color:var(--text-label_text-color)}
   .df-subgroup:not(:first-child){padding-top:10px}
   .df-row{display:flex;gap:20px;flex-wrap:wrap}
