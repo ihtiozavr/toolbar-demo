@@ -2125,7 +2125,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     --tool-hover:var(--background-info_hover_background-color);
     --tool-selected:var(--background-info_active_background-color);
     --tool-selected-hover:var(--background-same-info_active_same_background-color);
-    position:absolute;z-index:1;display:flex;align-items:center;
+    position:absolute;z-index:1;display:flex;align-items:center;visibility:hidden;
     background:var(--background-info_background-color);
     border:1px solid color-mix(in srgb,var(--border-info_border-color) 20%,transparent);
     padding:var(--toolbar-cloud-inset);gap:var(--toolbar-cloud-inset);
@@ -2978,9 +2978,15 @@ function positionCurrentFloatingToolbar() {
   const scale = viewport.width / scroll.offsetWidth;
   if (!Number.isFinite(scale) || scale &lt;= 0) return;
   const selection = $(&#x27;currentSelection&#x27;).getBoundingClientRect();
+  if (!selection.width) return;
+  if (!toolbar.style.top &amp;&amp; document.fonts.status === &#x27;loading&#x27;) {
+    document.fonts.ready.then(positionCurrentFloatingToolbar);
+    return;
+  }
   const left = (selection.left - viewport.left) / scale - toolbar.offsetWidth / 2;
   toolbar.style.left = `${Math.max(8, left)}px`;
   toolbar.style.top = `${scroll.scrollTop + (selection.top - viewport.top) / scale - toolbar.offsetHeight - 10}px`;
+  toolbar.style.visibility = &#x27;visible&#x27;;
 }
 
 const toolbarDivider = (adaptive = false) =&gt; `&lt;div class=&quot;sep${adaptive ? &#x27; t-x&#x27; : &#x27;&#x27;}&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;`;
@@ -3387,7 +3393,7 @@ scope.querySelector(&#x27;#railR .it[data-tip=&quot;Добавить&quot;]&#x27
 // Обновляем переполнение тулбара и привязку к выделению при изменении размеров листа.
 new ResizeObserver(() =&gt; {
   fitToolbars();
-  if ($(&#x27;win&#x27;).classList.contains(&#x27;mode-current&#x27;)) positionCurrentFloatingToolbar();
+  positionCurrentFloatingToolbar();
 }).observe($(&#x27;scroll&#x27;));
 
 render();
