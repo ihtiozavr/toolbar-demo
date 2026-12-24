@@ -2239,6 +2239,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 
 
   .hdr{height:var(--header-height);flex:0 0 var(--header-height);background:var(--win);padding:0 calc((var(--right-rail-width) - 32px)/2) 0 20px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;position:relative;z-index:3}
+  .hdr:has(.hdr-center:empty){grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr)}
   .hdr-left{display:flex;align-items:center;gap:12px;height:24px;min-width:0}
   .hdr-left .doc{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
   .hdr-title{font-size:15px;line-height:18px;letter-spacing:-.0141em;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2258,6 +2259,13 @@ html&gt;body{padding:0}&lt;/style&gt;
   .save svg{flex:0 0 26px}
   .close-b{background:var(--background-contrast-pale_color);color:var(--icon-secondary_icon-color)}
 
+  @media (max-width:1050px){.hdr .rev{display:none}}
+  @media (max-width:800px){.hdr-zoom,.hdr-zoom + .hsep{display:none}}
+  @media (max-width:600px){
+    .hdr-history,.hdr-history + .hsep,.hdr-left .doc{display:none}
+    .hdr{padding-left:8px}
+    .hdr-title{font-size:13px}
+  }
 
   .body{flex:1;display:flex;min-height:0;position:relative;--visible-strip:0px}
   .rail-l{width:var(--left-rail-width);flex:0 0 var(--left-rail-width);position:relative}
@@ -2878,8 +2886,8 @@ const hdrHTML = (center, reader, canSwitchMode) =&gt; `
   &lt;div class=&quot;hdr-left&quot;&gt;&lt;span class=&quot;doc&quot;&gt;&lt;svg width=&quot;22&quot; height=&quot;24&quot; viewBox=&quot;0 0 22 24&quot; fill=&quot;none&quot;&gt;${ICONS.doc}&lt;/svg&gt;&lt;/span&gt;&lt;div class=&quot;hdr-title&quot;&gt;Как нанять удаленного сотрудника&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;hdr-center&quot; id=&quot;hdrCenter&quot;&gt;${center}&lt;/div&gt;
   &lt;div class=&quot;hdr-right&quot;&gt;
-    ${reader ? &#x27;&#x27; : `&lt;div class=&quot;grp6&quot;&gt;${btn(&#x27;undo&#x27;,&#x27;Отменить&#x27;,&#x27;round&#x27;)}${btn(&#x27;redo&#x27;,&#x27;Повторить&#x27;,&#x27;round&#x27;)}&lt;/div&gt;&lt;div class=&quot;hsep&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;`}
-    &lt;div class=&quot;grp6&quot;&gt;${btn(&#x27;zoomOut&#x27;,&#x27;Уменьшить&#x27;,&#x27;round&#x27;)}&lt;span class=&quot;zoom-val&quot;&gt;100%&lt;/span&gt;${btn(&#x27;zoomIn&#x27;,&#x27;Увеличить&#x27;,&#x27;round&#x27;)}&lt;/div&gt;
+    ${reader ? &#x27;&#x27; : `&lt;div class=&quot;grp6 hdr-history&quot;&gt;${btn(&#x27;undo&#x27;,&#x27;Отменить&#x27;,&#x27;round&#x27;)}${btn(&#x27;redo&#x27;,&#x27;Повторить&#x27;,&#x27;round&#x27;)}&lt;/div&gt;&lt;div class=&quot;hsep&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;`}
+    &lt;div class=&quot;grp6 hdr-zoom&quot;&gt;${btn(&#x27;zoomOut&#x27;,&#x27;Уменьшить&#x27;,&#x27;round&#x27;)}&lt;span class=&quot;zoom-val&quot;&gt;100%&lt;/span&gt;${btn(&#x27;zoomIn&#x27;,&#x27;Увеличить&#x27;,&#x27;round&#x27;)}&lt;/div&gt;
     &lt;div class=&quot;hsep&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
     &lt;div class=&quot;cmds&quot;&gt;
       &lt;div class=&quot;rev&quot;&gt;&lt;img src=&quot;${AVATAR}&quot; alt=&quot;&quot;&gt;&lt;span&gt;15 окт&lt;/span&gt;&lt;/div&gt;
